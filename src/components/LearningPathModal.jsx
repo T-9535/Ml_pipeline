@@ -4,7 +4,6 @@ import {
   BookOpen, 
   Clock, 
   CheckCircle2, 
-  ExternalLink, 
   Award,
   Plus
 } from 'lucide-react';

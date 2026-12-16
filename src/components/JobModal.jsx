@@ -1,7 +1,6 @@
 import React from 'react';
 import { 
   X, 
-  Building2, 
   MapPin, 
   DollarSign, 
   Clock, 

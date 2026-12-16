@@ -1,21 +1,16 @@
 import React, { useState } from 'react';
 import { 
   Search, 
-  Filter, 
   ChevronDown, 
   ChevronUp, 
   Sparkles, 
   AlertTriangle, 
-  Check, 
   ArrowUpRight, 
   Building2, 
   MapPin, 
   Clock, 
   DollarSign, 
-  BookOpen, 
-  HelpCircle,
   Bookmark,
-  Share2,
   ExternalLink
 } from 'lucide-react';
 import { ALL_DOMAINS } from '../data/internships';

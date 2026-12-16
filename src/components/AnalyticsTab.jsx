@@ -1,15 +1,9 @@
 import React from 'react';
 import { 
-  BarChart3, 
-  TrendingUp, 
   CheckCircle, 
-  AlertCircle, 
   Target, 
-  ArrowRight, 
-  BookOpen, 
   Download, 
   Layers, 
-  Award,
   Zap
 } from 'lucide-react';
 

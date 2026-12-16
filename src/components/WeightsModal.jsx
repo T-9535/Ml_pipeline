@@ -1,10 +1,8 @@
 import React, { useState } from 'react';
 import { 
   X, 
-  Sliders, 
   RotateCcw, 
   Check, 
-  Info,
   Scale
 } from 'lucide-react';
 

@@ -2,12 +2,7 @@ import React from 'react';
 import { 
   X, 
   Printer, 
-  Download, 
-  Sparkles, 
-  CheckCircle, 
-  AlertTriangle,
-  GraduationCap,
-  MapPin
+  Sparkles
 } from 'lucide-react';
 
 export default function ReportModal({ studentProfile, rankedInternships, onClose }) {
