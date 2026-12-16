@@ -1,0 +1,53 @@
+name: Docker Build & Smoke Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docker-build-and-test:
+    name: Docker Build & Smoke Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Build Docker image
+        run: docker build -t internfit-portal:${{ github.sha }} .
+
+      - name: Start container
+        run: docker run -d -p 8080:80 --name internfit-smoke internfit-portal:${{ github.sha }}
+
+      - name: Smoke test container endpoints
+        run: |
+          sleep 2
+          curl -fsS http://localhost:8080/health | grep -q "ok"
+          curl -fsS http://localhost:8080/ | grep -q "InternFit"
+
+      - name: Clean up container
+        if: always()
+        run: docker rm -f internfit-smoke || true
+
+      - name: Push Docker image to GitHub Container Registry
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          IMAGE="ghcr.io/$(echo '${{ github.repository }}' | tr '[:upper:]' '[:lower:]')"
+          echo "$GHCR_TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker tag internfit-portal:${{ github.sha }} "$IMAGE:latest"
+          docker tag internfit-portal:${{ github.sha }} "$IMAGE:${{ github.sha }}"
+          docker push "$IMAGE:latest"
+          docker push "$IMAGE:${{ github.sha }}"
