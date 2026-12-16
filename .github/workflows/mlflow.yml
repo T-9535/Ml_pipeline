@@ -1,0 +1,48 @@
+name: MLflow Prediction Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mlflow-train-predict:
+    name: MLflow Train & Predict
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: mlflow_pipeline/requirements.txt
+
+      - name: Install Python MLflow dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r mlflow_pipeline/requirements.txt
+
+      - name: Run MLflow experiment & compatibility prediction
+        run: python mlflow_pipeline/train_and_predict.py
+
+      - name: Upload MLflow runs & predictions artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: mlflow-runs-and-predictions
+          path: |
+            mlruns
+            mlflow_pipeline/predictions.json
+          retention-days: 7

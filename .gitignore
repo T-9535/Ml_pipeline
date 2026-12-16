@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Python & MLflow outputs
+__pycache__/
+*.pyc
+.venv/
+mlruns/
+mlflow_pipeline/predictions.json

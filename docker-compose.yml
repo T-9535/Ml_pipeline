@@ -1,0 +1,9 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: internfit-portal
+    ports:
+      - "8080:80"
+    restart: unless-stopped
